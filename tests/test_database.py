@@ -23,7 +23,7 @@ class DatabaseTests(unittest.TestCase):
     def test_injection(self):
         with self.assertRaises(ValueError): query(self.db,filters=[('id; DROP TABLE sources','eq','x')])
         self.assertEqual(query(self.db,filters=[('id','eq',"' OR 1=1 --")]),[])
-        self.assertEqual(query(self.db,search='%'),[])
+        self.assertEqual({r['id'] for r in query(self.db,search='%')},{r[0] for r in self.db.execute('SELECT * FROM sources') if any('%' in str(v) for v in r if v is not None)})
     def test_dates(self):
         self.assertEqual(query(self.db,as_of='2006-02-20'),[])
         i=self.db.execute('SELECT id FROM instruments LIMIT 1').fetchone()[0]
