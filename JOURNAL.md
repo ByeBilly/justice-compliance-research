@@ -1,2 +1,4 @@
 # Research journal
 2026-12-09: bootstrap source catalogue, six obligation questions, SQLite builder, search, static UI, tests. Four direct historical URL attempts failed through research tool. Later versions and indexes labelled accordingly. Next: obtain exact historical versions via official legislative history, official judgment copies, and historical police manual editions. No case material included.
+
+2026-12-09: relational upgrade committed as eacdbee43f10f16bab7d4124d595a997d7b401ea. Ten tables, three joined views, all-field CLI filters, browser filter builder and CSV export. GitHub Actions run 48204739305 completed successfully. No new historical sources or verified effective intervals added. Next: historical source acquisition and independent review; browser interaction testing and large-data benchmarks.

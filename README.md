@@ -21,3 +21,6 @@ The SQLite database is rebuilt locally or in CI from version-controlled CSV reco
 Initial source index is not a comprehensive archive. No exact 2002–2010 statutory version has yet been validated. No automated source scraping or legal inference. This is research infrastructure, not legal advice.
 ## Licensing
 Code MIT (LICENSE); original documentation and dataset annotations CC BY 4.0; linked third-party materials remain under their own terms. No third-party full texts reproduced. See CONTRIBUTING.md.
+
+## Advanced relational search
+See [query reference](docs/QUERY.md). The database normalizes jurisdictions, instruments, versions, source types, actors, topics, obligations, obligation-source links, source relations and reviews. Three views provide convenient joined records. CLI supports filtering every field, multi-filter AND, sorting, pagination, projection, JSON/CSV export and verified as-of queries. Browser interface uses the generated dataset.json; run export_site.py before serving. For large datasets use SQLite directly; server-side API and performance benchmarks are future work. Cloud build for the relational upgrade passed: https://github.com/ByeBilly/justice-compliance-research/actions/runs/48204739305.
