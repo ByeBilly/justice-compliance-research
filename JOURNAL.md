@@ -12,3 +12,5 @@
 2026-12-09: official 98-page as-made Act and proclamation text retrieved; indexed 14 provision summaries with exact printed pages and source links, 2 source records, 3 verified source relationships and 2 pending independent reviews. PDF screenshot attempts failed; no claim of verified point-in-time consolidation. Added reproducible metrics command. Starting catalogue 22 sources, 27 obligation rows, 7 relationship rows. No private material.
 
 CI run 48207165034: database build passed; test failed because new source URLs legitimately contain literal percent characters. Corrected regression assertion to compare literal-match results against actual stored values; SQL escaping remains unchanged. Re-run required.
+
+2026-12-09: added source-first navigation requirement and reader-friendly research link index; no new substantive legal findings asserted. Links include known source URLs and catalogue references with limitations; access may vary by reader.

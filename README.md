@@ -27,3 +27,6 @@ See [query reference](docs/QUERY.md). The database normalizes jurisdictions, ins
 
 ## Primary-text research and measurable growth
 Run `python tools/metrics.py` to rebuild and report database bytes, SHA-256, table counts and integrity. Query `python tools/query.py --table provision_details --filter actor eq Police` to retrieve primary-text summaries with source URLs and printed pages. These summaries reflect the original enactment, not verified applicability at a later date. Independent review and historical amendments remain outstanding.
+
+## Research navigation
+Start with the [direct research links and reading guide](docs/SOURCES.md). Follow original documents and inspect datasets without needing command-line skills. Research findings should link directly to their supporting material.
