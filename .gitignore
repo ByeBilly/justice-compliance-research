@@ -170,7 +170,7 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# /site intentionally tracked: public research interface
 
 # mypy
 .mypy_cache/
@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local-only scratch and sensitive material (not a security boundary)
+/private/
+/confidential/
+/local-private/
+/data/private/
+/data/raw-private/
+*.private.*
+.env.*
+*.pem
+*.key
+/data/*.db
+/data/*.db-*
+/data/*.sqlite*
+/data/*.tmp
