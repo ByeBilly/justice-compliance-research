@@ -1,5 +1,9 @@
-import csv,json
-from build_db import ROOT
-with (ROOT/'data/sources.csv').open(newline='',encoding='utf-8') as f:
-    rows=list(csv.DictReader(f))
-(ROOT/'site/sources.json').write_text(json.dumps(rows,indent=2),encoding='utf-8')
+import json,sqlite3
+from build_db import ROOT,build
+from query import TABLES,fields
+with sqlite3.connect(build()) as db:
+    result={}
+    for table in TABLES:
+        cols=fields(db,table)
+        result[table]={'fields':cols,'rows':[dict(zip(cols,r)) for r in db.execute(f'SELECT * FROM "{table}" ORDER BY '+','.join(f'"{c}"' for c in cols))]}
+(ROOT/'site/dataset.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')

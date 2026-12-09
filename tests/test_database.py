@@ -2,15 +2,34 @@ import sys,tempfile,sqlite3,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 from build_db import build
-from query import query
+from query import query,fields,TABLES
 class DatabaseTests(unittest.TestCase):
-    def test_build_and_search(self):
-        with tempfile.TemporaryDirectory() as d:
-            with sqlite3.connect(build(Path(d)/'test.db')) as db:
-                db.row_factory=sqlite3.Row
-                self.assertGreaterEqual(len(query(db,'disclosure')),2)
-                self.assertEqual(query(db,as_of='2006-02-20'),[])
-                self.assertEqual(db.execute('PRAGMA foreign_key_check').fetchall(),[])
-                db.execute("INSERT INTO sources VALUES ('TEST','Queensland','statute','Test','','https://example.org',NULL,'2006-01-01','2007-01-01','verified_historical','synthetic')")
-                self.assertEqual([r['id'] for r in query(db,as_of='2006-01-01')],['TEST'])
-                self.assertEqual(query(db,as_of='2007-01-01'),[])
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.db=sqlite3.connect(build(Path(self.tmp.name)/'test.db'));self.db.execute('PRAGMA foreign_keys=ON')
+    def tearDown(self): self.db.close();self.tmp.cleanup()
+    def test_integrity(self):
+        self.assertEqual(self.db.execute('PRAGMA foreign_key_check').fetchall(),[])
+        self.assertEqual(self.db.execute('PRAGMA integrity_check').fetchone(),('ok',))
+        self.assertGreaterEqual(len(query(self.db,'disclosure')),2)
+    def test_every_field(self):
+        for t in TABLES:
+            for f in fields(self.db,t):
+                query(self.db,table=t,filters=[(f,'contains','x')],sort=f,columns=[f])
+    def test_join(self):
+        r=query(self.db,table='obligation_details',filters=[('actor','eq','Police'),('topic','eq','Disclosure')])
+        self.assertEqual(r[0]['source_id'],'S001')
+    def test_pagination(self):
+        self.assertEqual(query(self.db,limit=1,offset=1),query(self.db,limit=2)[1:])
+    def test_injection(self):
+        with self.assertRaises(ValueError): query(self.db,filters=[('id; DROP TABLE sources','eq','x')])
+        self.assertEqual(query(self.db,filters=[('id','eq',"' OR 1=1 --")]),[])
+        self.assertEqual(query(self.db,search='%'),[])
+    def test_dates(self):
+        self.assertEqual(query(self.db,as_of='2006-02-20'),[])
+        i=self.db.execute('SELECT id FROM instruments LIMIT 1').fetchone()[0]
+        k=self.db.execute('SELECT id FROM source_kinds LIMIT 1').fetchone()[0]
+        self.db.execute("INSERT INTO source_versions VALUES ('TEST',?,?,'','https://example.org',NULL,'2006-01-01','2007-01-01','verified_historical','synthetic')",(i,k))
+        self.assertEqual([r['id'] for r in query(self.db,as_of='2006-01-01')],['TEST'])
+        self.assertEqual(query(self.db,as_of='2007-01-01'),[])
+    def test_invalid_relation(self):
+        with self.assertRaises(sqlite3.IntegrityError): self.db.execute("INSERT INTO obligation_sources VALUES ('missing','S001')")
