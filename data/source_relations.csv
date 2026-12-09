@@ -1,1 +1,5 @@
 id,from_source_id,to_source_id,relation,pinpoint,verification_status
+"R001","S009","S003","amends","s 15; original insertion","pending"
+"R002","S009","S001","amends","s 51; verify insertion","pending"
+"R003","S002","S003","interprets","ss 590AB, 590AH, 590AJ","pending"
+"R004","S011","S003","interprets","s 590AH","pending"
