@@ -38,7 +38,7 @@ def build(target=None):
                 if prior is None: db.execute('INSERT INTO obligation_records VALUES (?,?,?,?,?)',values)
                 elif prior!=values: raise ValueError('Conflicting obligation ID')
                 db.execute('INSERT INTO obligation_sources VALUES (?,?)',(r['id'],r['source_id']))
-            for name,fields in [('source_relations','id from_source_id to_source_id relation pinpoint verification_status'),('reviews','id source_id review_date reviewer method verdict notes')]:
+            for name,fields in [('source_relations','id from_source_id to_source_id relation pinpoint verification_status'),('reviews','id source_id review_date reviewer method verdict notes'),('provisions','id source_id instrument section printed_pages actor topic summary text_status applicability_status')]:
                 cols=fields.split()
                 for r in read_rows(name,fields):
                     if name=='reviews' and date.fromisoformat(r['review_date']).isoformat()!=r['review_date']: raise ValueError('Use ISO date')

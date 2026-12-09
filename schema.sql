@@ -21,3 +21,7 @@ CREATE INDEX review_source ON reviews(source_id);
 CREATE VIEW sources AS SELECT v.id,j.name jurisdiction,v.kind_id kind,i.title,v.pinpoint,v.url,v.version_date,v.effective_from,v.effective_to,v.status,v.notes FROM source_versions v JOIN instruments i ON i.id=v.instrument_id JOIN jurisdictions j ON j.id=i.jurisdiction_id;
 CREATE VIEW obligations AS SELECT o.id,l.source_id,a.name actor,t.name topic,o.question,o.status FROM obligation_records o JOIN actors a ON a.id=o.actor_id JOIN topics t ON t.id=o.topic_id JOIN obligation_sources l ON l.obligation_id=o.id;
 CREATE VIEW obligation_details AS SELECT o.id,o.source_id,o.actor,o.topic,o.question,o.status obligation_status,s.jurisdiction,s.kind,s.title,s.pinpoint,s.url,s.version_date,s.effective_from,s.effective_to,s.status source_status,s.notes FROM obligations o JOIN sources s ON s.id=o.source_id;
+CREATE TABLE provisions(id TEXT PRIMARY KEY,source_id TEXT NOT NULL REFERENCES source_versions(id),instrument TEXT NOT NULL,section TEXT NOT NULL,printed_pages TEXT NOT NULL,actor TEXT NOT NULL,topic TEXT NOT NULL,summary TEXT NOT NULL,text_status TEXT NOT NULL CHECK(text_status IN ('primary_text_read','pending')),applicability_status TEXT NOT NULL CHECK(applicability_status IN ('amendment_history_pending','reviewed')));
+CREATE INDEX provision_source ON provisions(source_id);
+CREATE INDEX provision_actor_topic ON provisions(actor,topic);
+CREATE VIEW provision_details AS SELECT p.*,s.url,s.title source_title,s.jurisdiction FROM provisions p JOIN sources s ON s.id=p.source_id;

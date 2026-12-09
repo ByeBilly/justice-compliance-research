@@ -1,7 +1,7 @@
 import argparse, sqlite3, json, csv, sys
 from datetime import date
 from build_db import ROOT
-TABLES=('sources','obligations','obligation_details','jurisdictions','source_kinds','actors','topics','instruments','source_versions','obligation_records','obligation_sources','source_relations','reviews')
+TABLES=('sources','obligations','obligation_details','jurisdictions','source_kinds','actors','topics','instruments','source_versions','obligation_records','obligation_sources','source_relations','reviews','provisions','provision_details')
 OPS={'eq':'=','ne':'!=','lt':'<','lte':'<=','gt':'>','gte':'>=','contains':'LIKE','prefix':'LIKE','isnull':'IS NULL','notnull':'IS NOT NULL'}
 def fields(db,table):
     if table not in TABLES: raise ValueError('Unknown table')

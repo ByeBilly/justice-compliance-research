@@ -8,3 +8,5 @@
 2026-12-09: added public legal research on vulnerable suspects, interview fairness, support persons, legal assistance and pretrial custodial welfare. Five sources and six research questions; historical statutory intervals remain unverified. No personal case facts included.
 
 2026-12-09: official parliamentary paper 2311 and Moynihan Review text retrieved. PDF screenshot attempts failed; no verified historical intervals assigned. Added five source rows, six questions and three pending relationships. Public sources only. Next: obtain dated official consolidated Acts, exact OPM editions and independent review.
+
+2026-12-09: official 98-page as-made Act and proclamation text retrieved; indexed 14 provision summaries with exact printed pages and source links, 2 source records, 3 verified source relationships and 2 pending independent reviews. PDF screenshot attempts failed; no claim of verified point-in-time consolidation. Added reproducible metrics command. Starting catalogue 22 sources, 27 obligation rows, 7 relationship rows. No private material.

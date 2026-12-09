@@ -6,3 +6,6 @@ id,from_source_id,to_source_id,relation,pinpoint,verification_status
 "R005","S018","S013","references","s 422 historical extract","pending"
 "R006","S019","S004","references","s 6.3.3 historical extract","pending"
 "R007","S020","S003","references","Chapter 5 disclosure discussion","pending"
+"R008","S024","S023","commences","Proclamation; remaining provisions 5 January 2004","verified"
+"R009","S023","S001","amends","s 51 inserts s 24C; printed pp 48–49","verified"
+"R010","S023","S003","amends","s 15 inserts disclosure division; printed p 15 onward","verified"

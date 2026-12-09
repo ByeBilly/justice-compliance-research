@@ -1,1 +1,3 @@
 id,source_id,review_date,reviewer,method,verdict,notes
+"V001","S023","2026-12-09","AI research review","Official PDF extracted text; printed page references","pending","Text read; visual check failed and independent historical applicability review pending."
+"V002","S024","2026-12-09","AI research review","Official parliamentary PDF extracted text","pending","Commencement wording read; independent check pending."
