@@ -3,3 +3,6 @@ id,from_source_id,to_source_id,relation,pinpoint,verification_status
 "R002","S009","S001","amends","s 51; verify insertion","pending"
 "R003","S002","S003","interprets","ss 590AB, 590AH, 590AJ","pending"
 "R004","S011","S003","interprets","s 590AH","pending"
+"R005","S018","S013","references","s 422 historical extract","pending"
+"R006","S019","S004","references","s 6.3.3 historical extract","pending"
+"R007","S020","S003","references","Chapter 5 disclosure discussion","pending"

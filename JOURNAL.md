@@ -6,3 +6,5 @@
 2026-12-09: prioritised police/prosecutor obligations; added four source leads, nine research questions, four pending legal relationships. Official 2003 as-made Act landing page retrieved, but full text and exact historical effective intervals not obtained. Secondary extracts identify witness/forensic disclosure and materiality questions. No findings of noncompliance. Next: retrieve original text, commencement proclamation, amendments, dated OPM and DPP guidelines; independent review.
 
 2026-12-09: added public legal research on vulnerable suspects, interview fairness, support persons, legal assistance and pretrial custodial welfare. Five sources and six research questions; historical statutory intervals remain unverified. No personal case facts included.
+
+2026-12-09: official parliamentary paper 2311 and Moynihan Review text retrieved. PDF screenshot attempts failed; no verified historical intervals assigned. Added five source rows, six questions and three pending relationships. Public sources only. Next: obtain dated official consolidated Acts, exact OPM editions and independent review.
