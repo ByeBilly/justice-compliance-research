@@ -1,0 +1,2 @@
+# Contributions
+Submit source links and precise references with proposed changes in a pull request. Include retrieval date, source type, version and effective interval evidence, licensing and independent review status. Do not post personal case information, accusations or confidential documents in issues or commits. Report corrections with source evidence; retain version history. Software MIT; original dataset annotations and documentation CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); third-party rights unaffected. No legal advice.

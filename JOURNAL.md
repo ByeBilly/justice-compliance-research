@@ -1,0 +1,2 @@
+# Research journal
+2026-12-09: bootstrap source catalogue, six obligation questions, SQLite builder, search, static UI, tests. Four direct historical URL attempts failed through research tool. Later versions and indexes labelled accordingly. Next: obtain exact historical versions via official legislative history, official judgment copies, and historical police manual editions. No case material included.

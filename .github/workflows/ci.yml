@@ -1,0 +1,24 @@
+name: Build and validate research database
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/build_db.py
+      - run: python -m unittest discover -s tests -v
+      - run: python tools/export_site.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: justice-compliance
+          path: |
+            data/justice-compliance.db
+            site/
